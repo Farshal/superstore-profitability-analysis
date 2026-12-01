@@ -67,7 +67,7 @@ df4 = pd.read_sql("""
 """, conn)
 fig, ax = plt.subplots(figsize=(10, 4))
 ax.plot(df4["month"], df4["sales"], marker="o", markersize=3, color="#1f77b4")
-ax.set_title("Monthly Sales Trend (2015-2018)")
+ax.set_title("Monthly Sales Trend (2014-2017)")
 ax.set_ylabel("Total Sales (USD)")
 ax.set_xticks(df4["month"][::4])
 ax.set_xticklabels(df4["month"][::4], rotation=45, ha="right")

@@ -25,7 +25,7 @@ Eight, all answered in [`sql/business_questions.sql`](sql/business_questions.sql
 
 ## Data source and limitations
 
-**Sample Superstore Dataset** — a public retail dataset widely used for analytics practice. 9,994 valid transactions, January 2015 to December 2018, retail sales in the United States.
+**Sample Superstore Dataset** — a public retail dataset widely used for analytics practice. 9,994 valid transactions, January 2014 to December 2017, retail sales in the United States.
 
 **Limitation:** the data is synthetic. Absolute figures describe no real company, but the method — bucketing a continuous variable and comparing margin across buckets — is the standard retail approach.
 
@@ -35,12 +35,13 @@ Full process in [`analysis/01_data_cleaning.py`](analysis/01_data_cleaning.py).
 
 | Issue found | Decision | Reason |
 |---|---|---|
-| 806 rows blank in nearly every column | Dropped | Corrupted export rows, not transactions — nothing to analyse |
-| Dates stored as strings | Converted to datetime | Required for monthly and yearly aggregation |
+| File encoded cp1252, not UTF-8 | Read with the correct encoding | Accented customer and product names break a UTF-8 read |
+| 16 cells with stray whitespace in product names | Trimmed | Whitespace would split one product into two groups during aggregation |
+| Dates stored as MM/DD/YYYY strings | Converted to datetime | Required for monthly and yearly aggregation |
 | No shipping duration column | Added `Shipping Days` | Operational analysis needs it |
 | No profit margin column | Added `Profit Margin` | Derived metric for comparing categories of different size |
 
-Result: **9,994 clean rows** from 10,800 raw.
+Validated before analysis: **0 missing values**, **0 duplicate rows**, **0 non-positive sales or quantities**, **0 discounts outside 0–1**, and **0 shipments dated before their order**. The source is clean, so no rows were dropped — the work here is validation and feature engineering, not repair.
 
 ## Key findings
 
